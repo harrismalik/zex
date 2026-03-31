@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * IOTA Design Language
+   * Navy dark backgrounds · Blue accent · Subtle borders
+   * Refs: explorer.iota.org, docs.iota.org
+   */
+  :root {
+    /* Surfaces */
+    --background:        #0c1117;
+    --surface:           #131a23;
+    --surface-raised:    #1a2230;
+    --surface-overlay:   #1e2738;
+
+    /* Text */
+    --foreground:        #dde5f4;
+    --foreground-muted:  #7e8c9f;
+    --foreground-subtle: #4d5a6b;
+
+    /* Brand */
+    --primary:           #2563eb;
+    --primary-hover:     #1d4ed8;
+    --primary-fg:        #ffffff;
+
+    /* Status */
+    --breach:            #ef4444;
+    --breach-bg:         rgba(239, 68, 68, 0.08);
+    --recovering:        #f59e0b;
+    --success:           #22c55e;
+
+    /* Borders */
+    --border:            rgba(139, 146, 161, 0.14);
+    --border-strong:     rgba(139, 146, 161, 0.28);
+
+    /* Mapped to Tailwind CSS variable names */
+    --background-tw:     11.8% 0.018 240;
+    --foreground-tw:     89% 0.018 230;
+
+    /* shadcn-compatible mapping */
+    --card:              var(--surface);
+    --card-foreground:   var(--foreground);
+    --popover:           var(--surface-raised);
+    --popover-foreground: var(--foreground);
+    --primary-tw:        var(--primary);
+    --primary-foreground: var(--primary-fg);
+    --secondary:         var(--surface-raised);
+    --secondary-foreground: var(--foreground);
+    --muted:             var(--surface-raised);
+    --muted-foreground:  var(--foreground-muted);
+    --accent:            var(--surface-overlay);
+    --accent-foreground: var(--foreground);
+    --destructive:       var(--breach);
+    --destructive-foreground: #fff;
+    --border-tw:         var(--border);
+    --input:             var(--surface-raised);
+    --ring:              var(--primary);
+    --radius:            0.625rem;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: var(--surface-overlay); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--foreground-subtle); }
+}
+
+@layer utilities {
+  /* Surface helpers */
+  .bg-surface         { background-color: var(--surface); }
+  .bg-surface-raised  { background-color: var(--surface-raised); }
+  .bg-surface-overlay { background-color: var(--surface-overlay); }
+
+  /* Text helpers */
+  .text-primary-tw    { color: var(--foreground); }
+  .text-muted-tw      { color: var(--foreground-muted); }
+  .text-subtle-tw     { color: var(--foreground-subtle); }
+
+  /* Border helpers */
+  .border-default     { border-color: var(--border); }
+  .border-strong      { border-color: var(--border-strong); }
+
+  /* Status colours */
+  .text-breach        { color: var(--breach); }
+  .bg-breach          { background-color: var(--breach-bg); }
+  .border-breach      { border-color: rgba(239, 68, 68, 0.3); }
+
+  /* Slide-down expand animation */
+  .expand-enter {
+    animation: expand-down 180ms ease-out;
+  }
+  @keyframes expand-down {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pulse dot */
+  .dot-live {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background-color: var(--success);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  .dot-breach {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background-color: var(--breach);
+    animation: pulse-dot 1s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+}
